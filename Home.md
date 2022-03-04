@@ -1,6 +1,6 @@
 # Lambda Calculus Documentation wiki
 
-currently contains:
+Contents:
 
 * [Introduction to Lambda Calculus](Introduction-to-Lambda-Calculus)
 * [Kata Authoring Reference](authoring-reference)
