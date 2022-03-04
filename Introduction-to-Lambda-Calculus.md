@@ -66,7 +66,7 @@ inc = add \ f x . f x
 
 ## So, how do I do anything?
 
-Now that you know how to write code in Lambda Calculus, you are probably wondering how it is possible to actually do anything, considering that we only have functions to work with? The secret lies in *encodings*. 
+Now that you know how to write code in Lambda Calculus, you are probably wondering how it is possible to actually do anything, considering that we only have functions to work with? The secret lies in *encodings*.
 
 ### Encodings
 
@@ -165,7 +165,7 @@ any = \ xs . is-not-empty xs
 ```
 Finally we have the two final functions we wanted. Both are quite similar, and first check if our input list is empty, and if not then does a recursive call for the rest of the list.
 
-And voile! We have managed to create some basic logical functions, using nothing but anonymous functions! Of course, this was a fairly simple example, but I hope it could provide some insight into how larger projects could also be approached. Before I leave the full code below, I would strongly encourage checking out some other articles on [the documentation wiki](https://github.com/JohanWiltink/lc-docs/wiki).
+And voile! We have managed to create some basic logical functions, using nothing but anonymous functions! Of course, this was a fairly simple example, but I hope it could provide some insight into how larger projects could also be approached. Before I leave the full code below, I would strongly encourage checking out some other articles on [the documentation wiki](https://github.com/codewars/lambda-calculus/wiki).
 
 Good luck solving in Lambda Calculus!
 
