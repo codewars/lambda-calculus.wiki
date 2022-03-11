@@ -26,7 +26,7 @@ Destructuring can be performed multiple times to avoid overly long lines, and ke
 
 Note that definitions can be overwritten; for multiply defined names only the _last_ definitions will be _exported,_ but other definitions always use the definition of a name at the time of their own definition.
 
-Because solvers can overwrite `Preloaded` definitions, do not rely on solver exports ( `LC.compile(getSolutionWithPreloaded())` ); always ( _ALWAYS_ ) get those exports directly from `LC.compile(getPreloaded())`, or define them as LC-encoded JS values in `Testing`.
+Because solvers can also overwrite `Preloaded` definitions, do not rely on solver exports from `LC.compile(getSolutionWithPreloaded())`; always ( _ALWAYS!_ ) get those exports directly from `LC.compile(getPreloaded())`, or define them as LC-encoded JS values in `Testing`.
 
 ### `configure`
 
