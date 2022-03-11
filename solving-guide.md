@@ -38,3 +38,7 @@ Option type constructors are `none, some`; deconstructor is `option`.
 Exporting these (de)constructors allows you to use any encoding you want, while allowing kata authors to define unambiguous wrappers for testing.
 The Encodings Reference ( qv. ) has possible encodings ( and specifications of numeral encodings ).
 Unless and until a standard library is published, you may want to develop your own reference implementations of ubiquitous encodings, with constructors, deconstructors, and helpers.
+
+### Verbosity
+
+`LC.configure` can be used to set compilation options. `purity` and `numEncoding` should be left to whatever the kata set, but `verbosity` can be adjusted, to generate more debugging output. Options are `"Calm", "Concise", "Loquacious", "Verbose"` ( in that - alphabetical - order ). Higher levels will generate increasingly detailed progress messages during parsing, as well as increasingly detailed `Error` messages on any failure.
