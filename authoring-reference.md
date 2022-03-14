@@ -83,9 +83,18 @@ Also note that _all_ passed `Number`s will be transparently encoded, which will 
 
 `numEncoding` is designed to set a particular numeral encoding for the kata, and provide support for testing with that. Other encodings however should be as free for solvers as possible. Use constructors and deconstructors in wrappers for testing, and allow solvers to export their own (de)constructors for datatypes other than numbers.
 
-For booleans, ask for `False, True` and some `if then else` ( TBD ).
-For 2-tuples, ask for `Pair` and `fst, snd`.
-For lists, ask for `nil, cons` and `foldr`.
-For option types, ask for `none, some` and `option`.
+For booleans, ask for `False, True` and some `if then else` ( TBD ).  
+For 2-tuples, ask for `Pair` and `fst, snd`.  
+For lists, ask for `nil, cons` and `foldr`.  
+For option types, ask for `none, some` and `option`.  
+
+E.g.
+
+```
+const { foldr } = solution;
+const toArray = xs => foldr ( x => z => [x,...z] ) ( [] ) (xs) ;
+```
+
+`xs` is an LC value here; `toArray(xs)` is then a JS array that can be tested ( don't forget the elements are encoded as well! ).
 
 Refer to the Encodings Reference for naming conventions.
