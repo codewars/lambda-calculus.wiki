@@ -161,7 +161,7 @@ shiftL = \ n . n zero I I
 shiftL = \ n . n n I I
 ```
 
-Flow control ( `for` ) is implemented similar to a right fold over a list ( `foldr = \ fn z xs . xs z \ x xs . fn x (foldr fn z xs)`; argument ordering is reversed ), with one initial value ( `end` ) but _two_ functions acting on `even` and `odd` numbers, performing some doubling and some doubling-plus-one, respectively. `even` and `odd` get the accumulator as an argument but not the actual bit, which is implicit. All arguments are explicitly applied to `for` recursively.
+Flow control ( `for`, or `times` ) is implemented similar to a right fold over a list ( `foldr = \ fn z xs . xs z \ x xs . fn x (foldr fn z xs)`; argument ordering is reversed ), with one initial value ( `end` ) but _two_ functions acting on `even` and `odd` numbers, performing some doubling and some doubling-plus-one, respectively. `even` and `odd` get the accumulator as an argument but not the actual bit, which is implicit. All arguments are explicitly applied to `for` recursively.
 
 ```lambdacalc
 # for :: Number -> z -> (z -> z) -> (z -> z) -> z
