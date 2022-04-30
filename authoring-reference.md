@@ -86,6 +86,7 @@ Also note that _all_ passed `Number`s will be transparently encoded, which will 
 For booleans, ask for `False, True : Boolean` and `if : Boolean -> z -> z -> z` ( `\ if (boolean) (true) (false) . result` ).  
 For 2-tuples, ask for `Pair : x -> y -> Pair x y` and `fst : Pair x y -> x, snd : Pair x y -> y`.  
 For lists, ask for `nil : List x, cons : x -> List x -> List x` and `foldr : (x -> z -> z) -> z -> List x -> z`.  
+For streams, ask for `cons : x -> Stream x -> Stream x` and `head : Stream x -> x, tail : Stream x -> Stream x`.  
 For option types, ask for `none : Option x, some : x -> Option x` and `option : z -> (x -> z) -> Option x -> z`.  
 
 E.g.
