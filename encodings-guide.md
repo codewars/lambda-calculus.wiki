@@ -144,7 +144,7 @@ An unset bit means an even number ( from that point to the right ); a set bit me
 
 Because encoding is Little-Endian, a shift right ( and shifting in a bit on the left ) is a multiplication of a number, adding either `0` or `1` onto the doubling.
 
-The invariant can be intermediarily broken ( trailing zero bits, cf. leading zeroes in Big-Endian representations, do not affect the encoded value ), but comparisons of denormal numbers require normalisation first. A normal `zero` is represented by the empty string, without a mathematically spurious zero bit for display-to-human purposes.
+The invariant can be intermediarily broken ( trailing zero bits, cf. leading zeroes in Big-Endian representations, do not affect the encoded value ), though implementations may have to have special handling in place for denormal numbers for certain operations. A normal `zero` is represented by the empty string, without a mathematically spurious zero bit for display-to-human purposes. Unless disabled, the compiler enforces the invariant for numbers that are exported to JavaScript.
 
 ```lambdacalc
 zero = \ end _even _odd . end
