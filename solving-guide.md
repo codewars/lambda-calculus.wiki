@@ -16,7 +16,7 @@ Lambda abstraction arguments can be contracted.
 Abstractions extend as far right as syntactically possible.  
 Application is left associative.  
 Abstractions and applications only _need_ parentheses to override precedence.  
-Whitespace is _required_ to separate identifiers and to indent lines that continue the current definition, and optional everywhere else.
+Whitespace is _required_ to separate identifiers and to indent lines that continue the current definition, and optional everywhere else.  
 `#` starts a comment. ( This may change to `# ` in future, when `#` without whitespace may become compiler directives. ) `\n` ends a comment.  
 `#debug` toggles strict mode for syntax highlighting. By default, it is set to unstrict. `debug` should be directly at the start of the comment, and may have trailing other text.  
 
