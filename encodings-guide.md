@@ -161,28 +161,28 @@ shiftL = \ n . n zero I I
 shiftL = \ n . n n I I
 ```
 
-Flow control ( `for`, or `times` ) is implemented similar to a right fold over a list ( `foldr = \ fn z xs . xs z \ x xs . fn x (foldr fn z xs)`; argument ordering is reversed ), with one initial value ( `end` ) but _two_ functions acting on `even` and `odd` numbers, performing some doubling and some doubling-plus-one, respectively. `even` and `odd` get the accumulator as an argument but not the actual bit, which is implicit. All arguments are explicitly applied to `for` recursively.
+Flow control ( `times` ) is implemented similar to a right fold over a list ( `foldr = \ fn z xs . xs z \ x xs . fn x (foldr fn z xs)`; `times` argument ordering follows `Number` constructor order ), with one initial value ( `end` ) but _two_ functions acting on `even` and `odd` numbers, performing some doubling and some doubling-plus-one, respectively. `even` and `odd` get the accumulator as an argument but not the actual bit, which is implicit. All arguments are explicitly applied to `for` recursively.
 
 ```lambdacalc
-# for :: Number -> z -> (z -> z) -> (z -> z) -> z
-for = \ n . \ end even odd . n end ( \ z . even (for z end even odd) ) ( \ z . odd (for z end even odd) )
+# times :: Number -> z -> (z -> z) -> (z -> z) -> z
+times = \ n . \ end even odd . n end ( \ z . even (times z end even odd) ) ( \ z . odd (times z end even odd) )
 ```
 
-Implementing `to-Int` with `for`. Note how recursion is implicit.
+Implementing `to-Int` with `times`. Note how recursion is implicit.
 
 ```lambdacalc
 # to-Int :: Number -> Int
-to-Int = \ n . for n 0 ( \ n-div-2 . 2 * n-div-2 ) ( \ n-div-2 . 1 + 2 * n-div-2 )
+to-Int = \ n . times n 0 ( \ n-div-2 . 2 * n-div-2 ) ( \ n-div-2 . 1 + 2 * n-div-2 )
 ```
 
-Short-circuiting the recursion in `for` is possible, so a predicate `is-even` can be written using `for`
+Short-circuiting the recursion in `times` is possible, so a predicate `is-even` can be written using `times`
 
 ```lambdacalc
 # is-even :: Number -> Boolean
-is-even = \ n . for n True (K True) (K False)
+is-even = \ n . times n True (K True) (K False)
 ```
 
-but inlining `for` gives a simpler result.
+but inlining `times` gives a simpler result.
 
 ```lambdacalc
 # is-even :: Number -> Boolean
