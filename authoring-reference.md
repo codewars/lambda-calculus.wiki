@@ -6,7 +6,7 @@
 
 * `chai.assert` as `assert`
 * `chai.config` as `config`
-* `LC = { compile, configure, fromInt, toInt }`
+* `LC = { compile, configure, fromInt, toInt, Primitive }`
 * `getSolution`, `getPreloaded` and `getSolutionWithPreloaded`
 
 ### `getSolution` and friends
@@ -33,9 +33,10 @@ Because solvers can also overwrite `Preloaded` definitions, do not rely on solve
 Default configuration is
 
 ```javascript
-{ verbosity: "Calm"    //  Calm | Concise | Loquacious | Verbose
-, purity: "PureLC"     //  Let | LetRec | PureLC
-, numEncoding: "None"  //  None | Church | Scott | BinaryScott
+{ verbosity: "Calm"                  //  Calm | Concise | Loquacious | Verbose
+, purity: "PureLC"                   //  Let | LetRec | PureLC
+, numEncoding: "None"                //  None | Church | Scott | BinaryScott
+, enforceBinaryScottInvariant: true  //  Boolean
 }
 ```
 
@@ -49,6 +50,8 @@ Currently, solvers can only change the configuration for `Example` testing, by e
 
 `numEncoding` controls what number encoding is transparently used by the compiler. This may also be used in `assert.equal` but will not be recognised by `assert.deepEqual`. In general, authors will have to encode and decode values other than numbers ( booleans, arrays, tuples ) explicitly. There are currently no plans to support any values other than numbers in the compiler syntax.
 
+`enforceBinaryScottInvariant` controls if `toInt` checks BinaryScott numbers for zero-padding in violation of the invariant that the MSB, if any, is a `1`. _This is `ON` by default._ Note that solutions can use padded numbers internally; the check occurs only when a number is tested, ie. exported to JavaScript. No other number encodings with invariants have been defined ( yet ), so no checking is done for them.
+
 ### `fromInt, toInt`
 
 `fromInt` is called with a JavaScript `Number` and returns a Lambda Calculus expression for the number, in the active encoding ( `configure().numEncoding` ), compiled to a JavaScript `Function`.
@@ -58,6 +61,10 @@ Currently, solvers can only change the configuration for `Example` testing, by e
 These functions are used by the compiler itself for transparently compiling JavaScript `Number`s in Lambda Calculus source code, but they can be called directly from testing code.
 
 Invoking `configure({ numEncoding: { fromInt() {}, toInt() {} } });` allows an author to specify a custom number encoding. This encoding _will then also be used by the compiler._
+
+### `Primitive`
+
+JavaScript `Number`s ( not `BigInt`s ) that are ( in testing ) passed to compiled LC functions will automatically be converted to LC values according to the `numEncoding` in effect. This behaviour can be disabled by wrapping the `Number` in `Primitive`, eg. `ifThenElse (boolean) ((LC.Primitive(1)) ((LC.Primitive(0))` will return a JS `Number`; without the wrapper, it would return a numEncoded LC value.
 
 ### `assert`
 
@@ -77,7 +84,7 @@ The only way to arrive at JavaScript values from compiled Lambda Calculus code i
 
 Note that there are _no `String`s_ in Lambda Calculus syntax, though you can pass and manipulate `String`s in testing ( ie. in JavaScript ).
 
-Also note that _all_ passed `Number`s will be transparently encoded, which will generate a `RangeError` for negative numbers in most `numEncoding`s.
+Also note that _all_ passed `Number`s will be transparently encoded, which will generate a `RangeError` for negative numbers in most `numEncoding`s. `Number`s wrapped in `Primitive` ( qv. ) will be passed unchanged.
 
 ### Leave solvers free to use encodings
 
