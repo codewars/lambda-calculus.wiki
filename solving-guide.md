@@ -30,7 +30,7 @@ For performance reasons, use `undefined` names for lambda abstraction arguments 
 
 Kata should leave you as free as possible to use encodings of your choice. Number encodings will probably be specified ( because the compiler supports certain number encodings ). Other necessary encodings may require you to export constructors ( for input values ) and deconstructors ( for output values ).
 
-Boolean constructors are `False, True`; deconstructor is some `if then else` ( TBD ).
+Boolean constructors are `False, True`; deconstructor is `if`.
 2-Tuple constructor is `Pair`; deconstructors are `fst, snd`.
 List constructors are `nil, cons`; deconstructor is `foldr`.
 Option type constructors are `none, some`; deconstructor is `option`.
