@@ -50,7 +50,8 @@ Empty lines are allowed and do not break line continuations.
 
 Identifiers are names.
 
-They must start with a letter or an underscore, and may have any number of letters, digits, underscores ( `_` ), dashes ( `-` ) or primes ( `'` ) after that.
+They must start with a letter or an underscore, and may have any number of letters, digits, underscores ( `_` ), dashes ( `-` ) or primes ( `'` ) after that.  
+In `v1.0.5` or later, they may also end with a question mark ( `?` ), which _is then part of the identifier._
 
 The compiler is case-sensitive and case-preserving.
 
