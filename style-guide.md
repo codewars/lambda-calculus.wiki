@@ -20,9 +20,10 @@ Library code attempts to comply with the following guidelines:
 * well-known combinators are named in single or double all caps
 * primitive constructors ( eg. `Pair` ) are named with initial caps
 * other functions ( eg. `fst` ) are named with initial lowercase letters
-* multi-part names use lowercase throughout ( eg. `zip-with` ), unless using established abbreviations ( eg. `is-ASCII` )
+* predicates ( ie. functions that return a boolean, esp. unary ones ) may use a name ending in `?`
+* multi-part names use lowercase throughout ( eg. `zip-with` ), unless using established abbreviations ( eg. `is-ASCII?` )
 * unused bindings are named starting with `_` but are otherwise complete and descriptive
-* names end in a letter, digit or prime ( `'` ), not in `-` or `_`
+* names end in a letter, digit, prime ( `'` ) or question mark ( `?` ), not in `-` or `_`
 * when constructing a new primitive value within a function, split function and constructor arguments ( eg. `succ = \ n . \ f x . f (n x f)` )
 * for Scott-encoded numerals, use `n-1` as an argument name to destructure `n`
 * a name ending in `s` indicates a list of things; ending in double `s` a list of lists of things ( eg. `ls` is a list of `l`s )
