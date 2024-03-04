@@ -140,7 +140,7 @@ The conceptual datatype for this is `Number = NoMoreBits | UnsetBit SmallerNumbe
 
 The implementation uses Little-Endian ordering of an arbitrary number of bits, and maintains an invariant that the most significant bit, if present, is set.
 
-An unset bit means an even number ( from that point to the right ); a set bit means an odd number; the portion to the right is the encoded number integer-divided by `2`.
+An unset bit means an even number ( from that point to the right ); a set bit means an odd number; the portion to the right is the encoded number integer-divided by `2`. The structure is equivalent to a bitwise trie ( prefix tree ).
 
 Because encoding is Little-Endian, a shift right ( and shifting in a bit on the left ) is a multiplication of a number, adding either `0` or `1` onto the doubling.
 
