@@ -64,7 +64,7 @@ Invoking `configure({ numEncoding: { fromInt() {}, toInt() {} } });` allows an a
 
 ### `Primitive`
 
-JavaScript `Number`s ( not `BigInt`s ) that are ( in testing ) passed to compiled LC functions will automatically be converted to LC values according to the `numEncoding` in effect. This behaviour can be disabled by wrapping the `Number` in `Primitive`, eg. `ifThenElse (boolean) ((LC.Primitive(1)) ((LC.Primitive(0))` will return a JS `Number`; without the wrapper, it would return a numEncoded LC value.
+JavaScript `Number`s ( not `BigInt`s ) that are ( in testing ) passed to compiled LC functions will automatically be converted to LC values according to the `numEncoding` in effect. This behaviour can be disabled by wrapping the `Number` in `Primitive`, eg. `if (boolean) (LC.Primitive(1)) (LC.Primitive(0))` will return a JS `Number`; without the wrapper, it would return a numEncoded LC value.
 
 ### `assert`
 
