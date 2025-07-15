@@ -90,7 +90,7 @@ Also note that _all_ passed `Number`s will be transparently encoded, which will 
 
 `numEncoding` is designed to set a particular numeral encoding for the kata, and provide support for testing with that. Other encodings however should be as free for solvers as possible. Use constructors and deconstructors in wrappers for testing, and allow solvers to export their own (de)constructors for datatypes other than numbers.
 
-For booleans, ask for `False, True : Boolean` and `if : Boolean -> z -> z -> z` ( `\ if (boolean) (true) (false) . result` ).  
+For booleans, ask for `False, True : Boolean` and `if : Boolean -> z -> z -> z` ( `if (boolean) (true) (false) . result` ).  
 For 2-tuples, ask for `Pair : x -> y -> Pair x y` and `fst : Pair x y -> x, snd : Pair x y -> y`.  
 For lists, ask for `nil : List x, cons : x -> List x -> List x` and `foldr : (x -> z -> z) -> z -> List x -> z`.  
 For streams, ask for `cons : x -> Stream x -> Stream x` and `head : Stream x -> x, tail : Stream x -> Stream x`.  
@@ -104,5 +104,7 @@ const toArray = xs => foldr ( x => xs => [x,...xs] ) ( [] ) (xs) ;
 ```
 
 `xs` is an LC value here; `toArray(xs)` is then a JS array that can be tested ( don't forget the elements are encoded as well! ).
+
+For lists, you _can_ ask for `foldl` instead of `foldr`, but this prevents lists from being infinite.
 
 Refer to the Encodings Reference for naming conventions.
